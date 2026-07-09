@@ -1,15 +1,21 @@
 .app { max-width: 520px; margin: 0 auto; padding: 16px; text-align: center; font-family: system-ui, sans-serif; }
 .videoWrap { position: relative; width: 100%; aspect-ratio: 3/4; border-radius: 16px; overflow: hidden; background: #000; }
-.video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); } /* mirror for user */
-.ring { position: absolute; inset: 8px; border: 4px solid rgba(255,255,255,0.4); border-radius: 12px; transition: border-color .2s; pointer-events: none; }
+.video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+.poseGuide { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.9; }
+.ring { position: absolute; inset: 8px; border: 4px solid rgba(255,255,255,0.4); border-radius: 12px; transition: border-color .2s, box-shadow .2s; pointer-events: none; }
 .ring--ok { border-color: #22c55e; box-shadow: 0 0 0 4px rgba(34,197,94,0.3); }
 .progress { display: flex; gap: 8px; justify-content: center; margin: 16px 0; }
-.dot { width: 10px; height: 10px; border-radius: 50%; background: #d1d5db; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: #d1d5db; transition: background .2s; }
 .dot--active { background: #2563eb; }
 .dot--done { background: #22c55e; }
-.instruction { color: #374151; }
+.instruction { color: #374151; margin: 4px 0; }
 .hint { font-weight: 600; color: #b45309; min-height: 24px; }
 .hint--ok { color: #16a34a; }
-.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.grid img { width: 100%; border-radius: 8px; }
-.error { color: #dc2626; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+.grid figure { margin: 0; }
+.grid img { width: 100%; border-radius: 8px; display: block; }
+.grid figcaption { font-size: 13px; color: #374151; margin-top: 4px; }
+.retake { margin-top: 6px; font-size: 12px; padding: 4px 10px; border: 1px solid #d1d5db; background: #fff; border-radius: 6px; cursor: pointer; }
+.submit { margin-top: 8px; padding: 14px 28px; font-size: 15px; font-weight: 600; color: #fff; background: #2563eb; border: none; border-radius: 50px; cursor: pointer; }
+.submit:disabled { opacity: 0.6; cursor: default; }
+.error { color: #dc2626; padding: 24px; }
